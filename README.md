@@ -37,9 +37,9 @@ The DLL was compiled against the local Steam build **27032906**. The game loaded
 
 ### Reading the two measurements
 
-![Sauna section showing a seated bather with toes just above the stones for +5 minutes Rested, and a 100–120 cm seat-to-ceiling dimension for +3 minutes.](docs/images/sauna-section.svg)
+![Sauna section showing löyly rising from the stones and spreading below the ceiling, reaching the face and toes. Toes at the stone line add 5 minutes Rested, and 100–120 cm of seat-to-ceiling clearance adds 3.](docs/images/sauna-section.svg)
 
-Start with a bench and a hot kiuas. Raise the bench and foot platform or lower the kiuas to bring your toes up to the stone line. Bring the ceiling to within 100–120 cm of the sitting surface. Either change earns a longer rest, and the two bonuses add together. Neighbouring seats can fare differently under a sloping ceiling.
+A lower bench can still put your face in the löyly and earn a useful rest. Raise the bench and foot platform or lower the kiuas to bring your toes up to the stone line. Bring the ceiling to within 100–120 cm of the sitting surface. Either change earns a longer rest, and the two bonuses add together. Neighbouring seats can fare differently under a sloping ceiling.
 
 | Sauna | How it plays | Steam window | Rested |
 | --- | --- | ---: | ---: |
@@ -50,7 +50,7 @@ Start with a bench and a hot kiuas. Raise the bench and foot platform or lower t
 
 Ordinary rest or a campfire still gives 8 minutes. The layout checks must hold throughout the session to earn both bonuses. The savusauna earns three extra minutes when both checks pass. An existing longer Rested effect is preserved. These durations are game balance choices. Rested still uses the game’s regeneration and skill experience modifiers.
 
-The plume fades after a few seconds. The steam window gives everyone time to take their seats, and another pour can refresh it after a short cooldown. The savusauna uses the hearth’s native smoke while firing and a timed airing step before the stored heat can be used. The Mistlands kiuas is fictional and uses the same bench and ceiling checks as the wood sauna.
+The plume fades after a few seconds. The section illustrates how warmth spreads in a sauna. In this build, the mod measures the seat and toe heights while the steam particles give a visible cue that water has hit the stones. The steam window gives everyone time to take their seats, and another pour can refresh it after a short cooldown. The savusauna uses the hearth’s native smoke while firing and a timed airing step before the stored heat can be used. The Mistlands kiuas is fictional and uses the same bench and ceiling checks as the wood sauna.
 
 ## If you’re new to Valheim
 
@@ -72,6 +72,8 @@ Heat tends to collect high in the room. You can feel warm at head height while y
 
 ## What could come next
 
+A *telttasauna*, or tent sauna, could become the starter sauna. The plan is one Hammer placement using wood, stone and leather scraps, with a low fire ring and a ready-made hide shelter.
+
 A *vihta*, also called a *vasta*, is a whisk made from leafy birch twigs. A later update could make it an optional part of a shared session. [Finnish Sauna Society, vihta](https://sauna.fi/saunatietoa/saunavihta-ja-vihdonta/saunavihdan-laatuohje/).
 
 The implemented savusauna cycle draws on the heating and stored-heat distinction in traditional smoke saunas. Its timings and airing interaction are deliberately simplified for Valheim. [Finnish Sauna Society, sauna heaters](https://sauna.fi/en/sauna-knowledge/sauna-heater/) · [Finnish Sauna Society, a good smoke sauna](https://sauna.fi/saunatietoa/saunan-rakentaminen-ja-kaytto/hyva-savusauna/).
@@ -92,4 +94,4 @@ Use the .NET 8 SDK and local copies of the game and dependency assemblies.
 dotnet run --project tests
 ```
 
-The build produces `dist/ValheimSauna.dll`. The 24 console cases exercise layout bonuses, ceiling boundaries, tier balance and heater phases. The staged screenshot verifies the wood steam rendering path. Live interaction, timing and dedicated-server synchronization still need a playtest.
+The build produces `dist/ValheimSauna.dll`. The 24 console cases exercise layout bonuses, ceiling boundaries, tier balance and heater phases. The staged screenshot verifies the wood steam rendering path. A local playtest in the prototype world confirmed a visible wood-sauna pour and 18 minutes Rested. The other heater interactions and dedicated-server synchronization still need a playtest.

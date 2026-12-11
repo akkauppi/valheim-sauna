@@ -1,7 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="450" viewBox="0 0 840 450" role="img" aria-labelledby="title description">
   <title id="title">Two measurements for better löyly</title>
-  <desc id="description">Section through a sauna with a seated bather. A vertical dimension shows 100–120 centimetres from the seat to the ceiling. Dashed lines compare the bather's toes to the top of the stove stones.</desc>
+  <desc id="description">Section through a sauna with a seated bather. A vertical dimension shows 100–120 centimetres from the seat to the ceiling. Steam rises from the stones, spreads below the ceiling, and fades toward the cooler floor. Dashed lines compare the bather’s toes to the top of the stove stones.</desc>
   <defs>
+    <linearGradient id="warm-layer" x2="0" y2="1">
+      <stop offset="0" stop-color="#df9966" stop-opacity=".36"/>
+      <stop offset=".50" stop-color="#e6ab83" stop-opacity=".20"/>
+      <stop offset="1" stop-color="#e6ab83" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="steam" x2="1" y2="0">
+      <stop stop-color="#f8d7b6" stop-opacity=".68"/>
+      <stop offset=".83" stop-color="#f8d7b6" stop-opacity=".44"/>
+      <stop offset="1" stop-color="#f8d7b6" stop-opacity="0"/>
+    </linearGradient>
     <pattern id="wood" width="14" height="12" patternUnits="userSpaceOnUse">
       <path d="M-2 12 12-2 M12 12 16 8" stroke="#674329" stroke-width="1"/>
     </pattern>
@@ -12,7 +22,13 @@
     <text x="42" y="55" fill="#fff0d9" font-size="29" font-weight="700">Two measurements for better löyly</text>
 
     <path d="M70 111H489V368H70Z" fill="#221b17"/>
-    <path d="M70 111H489V297H70Z" fill="#35251a"/>
+    <path d="M70 112H478V309H70Z" fill="url(#warm-layer)"/>
+    <g fill="none" stroke="url(#steam)" stroke-linecap="round">
+      <path d="M138 289C120 246 135 205 151 172S179 125 223 125H405" stroke-width="8" opacity=".8"/>
+      <path d="M165 289C159 256 179 231 188 208S217 155 262 152L397 152" stroke-width="6" opacity=".58"/>
+      <path d="M197 177C218 176 243 186 258 201S298 220 335 219" stroke-width="4" opacity=".49"/>
+      <path d="M196 205C221 210 230 239 248 254S268 269 299 272" stroke-width="4" opacity=".40"/>
+    </g>
     <path d="M70 101H489V112H70ZM478 112H489V368H478ZM70 368H489V380H70Z" fill="#ad794d"/>
     <path d="M70 101H489V112H70ZM478 112H489V368H478ZM70 368H489V380H70Z" fill="url(#wood)"/>
 
@@ -25,8 +41,6 @@
     <path d="M115 346H200 M144 321V345 M170 346V367" stroke="#45423d" stroke-width="3"/>
     <path d="M116 321 111 314 119 306 132 308 137 301 152 303 158 308 168 303 182 304 193 301 205 310 201 321Z"
           fill="#9d9486" stroke="#c1b4a1" stroke-width="2"/>
-    <path d="M139 275Q126 260 139 244 Q151 228 140 217 M166 279Q154 260 169 245Q182 229 173 213"
-          fill="none" stroke="#ce9360" stroke-width="3" stroke-linecap="round" opacity=".8"/>
 
     <g fill="#e2bf97" stroke="#e2bf97" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="372" cy="158" r="15" stroke="none"/>
@@ -54,6 +68,7 @@
     <text x="557" y="296" fill="#fff0d9" font-size="19">the top of the stones</text>
     <text x="557" y="323" fill="#d7bda0" font-size="18">+5 min Rested</text>
 
+    <text x="557" y="370" fill="#b9a593" font-size="16">Cooler near the floor</text>
     <text x="115" y="404" fill="#e9cfaf" font-size="18">Kiuas</text>
     <text x="272" y="404" fill="#e9cfaf" font-size="18">Foot platform</text>
   </g>
