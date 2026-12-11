@@ -1,6 +1,20 @@
 # Valheim Sauna
 
-Build a wood-fired sauna with friends and earn Valheim’s **Rested** effect by bathing. A sheltered bench and a hot kiuas get you started. Build the bench into the warm layer above the stones, with the ceiling close overhead, to get more time out on your next expedition.
+An unofficial Valheim mod that makes building and bathing in a Finnish sauna part of getting ready for an expedition. Heat the stones, share a round of steam with friends, and head out with a longer **Rested** effect. A simple sauna works. A compact ceiling and a bench that brings your feet into the warm layer make it better.
+
+**First public playtest.** The current build has a wood-fired stove, a sauna bench and a shared steam session. The smoke sauna and birch whisk are planned for later versions. [Download the test build](https://github.com/akkauppi/valheim-sauna/releases).
+
+## If you’re new to Valheim
+
+Valheim is a survival and building game set in a world inspired by Norse mythology. You can play alone or with friends. A typical trip starts at a base you built. You prepare food and equipment, go exploring for resources, then come home to craft, repair and prepare again. [Valheim on Steam](https://store.steampowered.com/app/892970/Valheim/).
+
+The game calls the temporary benefit of resting **Rested**. While it lasts, your character recovers health and stamina faster and earns skill experience faster. In the base game, the comfort of your surroundings determines how long that benefit lasts. This mod keeps the familiar effect and makes sauna design the way to extend it. An ordinary campfire still gives you a short rest when you’re away from the base. [Valheim Wiki, Rested](https://valheim.weirdgloop.org/w/Rested).
+
+## If you’re new to Finnish sauna
+
+A Finnish sauna is a heated room with benches. A **kiuas** is the heater that heats a bed of stones. Bathers sit on the benches and throw water on the hot stones. The burst of steam and the wave of warmth it brings are called **löyly**. You can sit for a while, step out to cool off and come back for another round. In a shared sauna, ask the others before adding more water. [Saunologia, Finnish sauna basics](https://saunologia.fi/in-english/) · [Saunologia, Finnish sauna culture and practices](https://saunologia.fi/in-english/finnish-sauna-essentials-part-1/).
+
+Heat tends to collect high in the room. You can feel warm at head height while your toes stay cold. **Löylyn laki**, the law of löyly, gives builders a way to address that: put the foot bench above the top of the stones. The sitting bench goes higher still. Keeping the ceiling close to the sitting bench puts bathers in the warm upper part of the room. These relationships are what you’ll experiment with in the game. [Saunologia, Law of Löyly](https://saunologia.fi/why-sauna-designers-should-care-about-the-law-of-loyly/) · [Saunologia, sauna bench dimensions](https://saunologia.fi/critical-sauna-bench-dimensions-for-comfort-and-better-loyly/).
 
 ## Install the test build
 
@@ -11,11 +25,28 @@ Build a wood-fired sauna with friends and earn Valheim’s **Rested** effect by 
 
 The DLL was compiled against the local Steam build **27032906**. The first release is a prototype. See the playtest below for the in-game checks.
 
-## Build and bathe
+## Your first sauna in the game
 
-Build a **Kiuas** (15 stone) and a **Sauna bench** (6 wood) from the Hammer’s Furniture tab. Build a roof and walls around the bench. Leave a route for the kiuas’s native hearth smoke to escape. Put the bench within four metres of the stones with an open path for the steam. Fuel the kiuas with Use. Use the Alternate Placement modifier together with Use on the lit kiuas to throw *löyly*.
+1. **Build a room and furnish it.** Equip the Hammer and look under Furniture for **Kiuas** (15 stone) and **Sauna bench** (6 wood). Put the bench within four metres of the stones. Give the bench shelter and leave an open path within the room for the steam to reach it. Provide an outlet for the stove’s smoke using Valheim’s usual building pieces.
+2. **Heat the stones and throw löyly.** Carry wood and use the kiuas to fuel it. Once the fire is burning, hold the Alternate Placement modifier and press Use while looking at the kiuas.
+3. **Sit and share.** One throw opens a 45-second window for everyone. Spend 20 continuous seconds on a bench during that window. If you’re alone, throw first and then sit. With friends, one person can throw while the others are seated.
+4. **Read the bench feedback and adjust.** The game reports whether your toes reach the warm layer and gives the seat-to-ceiling height. Try raising the bench or placing the stove lower to improve toe height. Add or adjust the ceiling above the seats to improve the second measurement.
 
-One throw opens a 45-second window for everyone. Sit for 20 continuous seconds during that window. Solo players can throw first and then sit. The bench reports the current toe height and ceiling clearance when you sit. If you have a longer Rested effect already, the session preserves it.
+### Reading the two measurements
+
+Imagine a section cut through the room. Read the heights upward from the same floor datum.
+
+```text
+              Example heights in the game
+  2.10 m      Ceiling above this seat
+              ↕ 1.10 m from seat to ceiling
+  1.00 m      Sitting bench
+  0.55 m      Toes in the seated pose
+  0.50 m      Top of the stones
+  0.00 m      Floor datum
+```
+
+These example heights show the relationships the mod checks. You can build a different section and earn the same result. An ordinary bench low to the floor can still earn the basic bonus. Solve either relationship for a longer rest, and solve both for the best result. Neighbouring seats can fare differently under a sloping ceiling.
 
 | Layout | Rested duration |
 | --- | ---: |
@@ -25,14 +56,19 @@ One throw opens a 45-second window for everyone. Sit for 20 continuous seconds d
 | Basic sauna with toes at or above the top of the stones | 15 min |
 | Both sauna layout checks | 18 min |
 
-The two layout checks must hold throughout the session to earn both bonuses. The durations and ranges are test-build balance choices. Rested still uses the game’s regeneration and skill experience modifiers. Furniture comfort no longer extends its timer in this mod.
+The two layout checks must hold throughout the session to earn both bonuses. If you already have more time on your Rested timer, the session preserves it. The durations and ranges are test-build balance choices. Rested still uses the game’s regeneration and skill experience modifiers. Furniture comfort no longer extends its timer in this mod.
 
-## Design references
+## How the mod translates sauna design
 
 - **Feet in the warm layer.** Pälsi’s law of löyly puts the feet above the stones. The mod compares the lower of the two animated toe bones to the kiuas’s stone line. If the rig lacks toe transforms, the prototype estimates their height at 45 cm below the seat. A lower kiuas and a higher bench can both improve the result. [Saunologia, Law of Löyly](https://saunologia.fi/why-sauna-designers-should-care-about-the-law-of-loyly/) · [Saunologia, bench dimensions](https://saunologia.fi/critical-sauna-bench-dimensions-for-comfort-and-better-loyly/)
 - **Ceiling close to the bench.** The 100–120 cm dimension is from the top of the seat to the ceiling. The game samples it vertically at each seat, so sloped ceilings and mixed bench heights can earn different results within one room. It awards the full bonus for meeting the two measured relationships, with no fixed room footprint. [Saunologia, interior design](https://saunologia.fi/in-english/finnish-sauna-essentials-part-6/) · [Finnish Sauna Society, Finnish sauna characteristics, p. 17](https://sauna.fi/wp-content/uploads/2023/06/Sauna-lehti_2-2023_VERKKOON.pdf#page=17)
 - **Fresh air and smoke.** Valheim’s hearth smoke, shelter check and a direct path for the steam are the game’s proxies. Real ventilation depends on the heater and system. VTT’s experiments on vent placement used mechanical exhaust and found that air mixing mattered for vertical temperature distribution. The mod does not model airflow, temperature or air quality. [Saunologia, air quality](https://saunologia.fi/in-english/finnish-sauna-essentials-part-5/) · [VTT, temperature and ventilation of the Finnish sauna](https://cris.vtt.fi/en/publications/saunan-l%C3%A4mp%C3%B6tilat-ja-ilmanvaihto/)
-- **Later progression.** Give the *savusauna* its own cycle of heating, clearing the room and bathing on stored heat. Give the *vihta* an optional shared-session interaction, with its reward separate from good bench and ceiling geometry. Both are planned after the first multiplayer playtest. [Finnish Sauna Society, heaters](https://sauna.fi/en/sauna-knowledge/sauna-heater/) · [Finnish Sauna Society, a good smoke sauna](https://sauna.fi/saunatietoa/saunan-rakentaminen-ja-kaytto/hyva-savusauna/) · [Finnish Sauna Society, vihta](https://sauna.fi/saunatietoa/saunavihta-ja-vihdonta/saunavihdan-laatuohje/)
+
+## Where the progression could go
+
+- **Wood-fired sauna.** The first version uses a continuously burning wood fire and a short shared bathing session. This is the buildable starting point.
+- **Vihta.** A vihta, also called a *vasta*, is a whisk made from leafy birch twigs. A later version could let players make and use one while bathing. It would add an optional part of the ritual while leaving the room’s geometry to do its own work. [Finnish Sauna Society, vihta](https://sauna.fi/saunatietoa/saunavihta-ja-vihdonta/saunavihdan-laatuohje/).
+- **Savusauna.** In a Finnish smoke sauna, smoke from the chimneyless stove enters the room during heating. Bathing happens later using the heat stored in the stones, once the fire is out and the room has been cleared. In Valheim this could give a group something to prepare before setting out, with a longer window to bathe together on their return. [Finnish Sauna Society, sauna heaters](https://sauna.fi/en/sauna-knowledge/sauna-heater/) · [Finnish Sauna Society, a good smoke sauna](https://sauna.fi/saunatietoa/saunan-rakentaminen-ja-kaytto/hyva-savusauna/).
 
 ## Playtest
 
