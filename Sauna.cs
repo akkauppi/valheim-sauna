@@ -10,7 +10,7 @@ using UnityEngine;
 
 namespace ValheimSauna
 {
-    [BepInPlugin("fi.akkauppi.valheimsauna", "Valheim Sauna", "0.2.1")]
+    [BepInPlugin("fi.akkauppi.valheimsauna", "Valheim Sauna", "0.3.0")]
     [BepInDependency(Jotunn.Main.ModGuid)]
     [NetworkCompatibility(CompatibilityLevel.EveryoneMustHaveMod, VersionStrictness.Minor)]
     public sealed class SaunaPlugin : BaseUnityPlugin
@@ -128,6 +128,13 @@ namespace ValheimSauna
                     break;
             }
 
+            GameObject model = HeaterModel.Build(stove.PiecePrefab, fire, kind);
+            if (SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null)
+            {
+                Sprite icon = RenderManager.Instance.Render(model, Quaternion.Euler(22f, 35f, 0f));
+                if (icon) stove.PiecePrefab.GetComponent<Piece>().m_icon = icon;
+            }
+            fire.m_coverCheckOffset = HeaterModel.StoneHeight(kind) + 0.1f;
             var component = stove.PiecePrefab.AddComponent<SaunaStove>();
             component.Fire = fire;
             component.Kind = kind;
@@ -145,32 +152,29 @@ namespace ValheimSauna
             }
 
             Transform attached = player.GetAttachPoint();
-            if (!attached || !attached.GetComponentInParent<SaunaBench>())
+            if (!attached)
             {
-                ForgetSeat();
+                if (seat) ForgetSeat();
                 return;
             }
 
-            // Resolve the chair by attachment point. This also handles benches with multiple seats.
+            // An ordinary Hammer bench already supplies the seats and all three Use targets.
+            // Keep recognizing the original mod bench in existing saves.
             if (!seat || seat.m_attachPoint != attached)
             {
                 ForgetSeat();
-                foreach (Chair candidate in attached.GetComponentInParent<SaunaBench>().GetComponentsInChildren<Chair>())
-                {
-                    if (candidate.m_attachPoint != attached) continue;
-                    seat = candidate;
-                    break;
-                }
+                var bench = attached.GetComponentInParent<Piece>();
+                if (!bench || (!bench.GetComponent<SaunaBench>() &&
+                    Utils.GetPrefabName(bench.gameObject) != "piece_bench01")) return;
+                foreach (var candidate in bench.GetComponentsInChildren<Chair>())
+                    if (candidate.m_attachPoint == attached) { seat = candidate; break; }
             }
 
             if (!seat || completed || Time.time < nextSample) return;
             float sampledAt = Time.time;
             nextSample = sampledAt + 0.25f;
-
-            // Measure ceiling clearance from the seat surface, not the character animation origin.
-            SaunaBench bench = seat.GetComponentInParent<SaunaBench>();
             Vector3 seatSurface = seat.transform.position;
-            seatSurface.y = bench.transform.TransformPoint(0f, SaunaBench.SeatHeight, 0f).y;
+            seatSurface.y = seat.GetComponentInParent<Piece>().transform.TransformPoint(0f, SaunaBench.SeatHeight, 0f).y;
             var stove = SaunaStove.FindNearby(seatSurface, sessionStove);
             if (stove != sessionStove)
             {
@@ -178,15 +182,15 @@ namespace ValheimSauna
                 ResetSteam();
             }
 
+            if (!stove) return;
             float clearance = CeilingClearance(seatSurface);
             float toes = ToeHeight(player, seatSurface.y);
             bool sheltered = player.InShelter();
             bool hasSteam = stove && stove.IsSteaming();
-            if (!stove || !sheltered || !hasSteam)
+            if (!sheltered || !hasSteam)
             {
                 ResetSteam();
-                ShowCue(player, !stove ? "Build a kiuas within 4 m with an open path for the löyly." :
-                    !sheltered ? "Shelter the bench with a roof and walls." :
+                ShowCue(player, !sheltered ? "Shelter the bench with a roof and walls." :
                     LayoutCue(toes, stove.StoneHeight, clearance) +
                     "\n" + stove.ActionHint());
                 return;
@@ -323,8 +327,8 @@ namespace ValheimSauna
             InvokeRepeating(nameof(Tick), 0.25f, 0.25f);
         }
 
-        internal float StoneHeight =>
-            Fire.transform.TransformPoint(0f, Kind == SaunaKind.Rough ? 0.22f : Kind == SaunaKind.Mist ? 0.68f : 0.5f, 0f).y;
+        private Vector3 StoneTop => Fire.transform.TransformPoint(0f, HeaterModel.StoneHeight(Kind), 0f);
+        internal float StoneHeight => StoneTop.y;
 
         private StovePhase Phase(long now)
         {
@@ -408,7 +412,7 @@ namespace ValheimSauna
         {
             const float radiusSquared = 4f * 4f;
             if (current && current.view && current.view.IsValid() && current.IsSteaming() &&
-                (current.Fire.transform.position - seat).sqrMagnitude <= radiusSquared && current.SteamCanReach(seat))
+                (current.StoneTop - seat).sqrMagnitude <= radiusSquared && current.SteamCanReach(seat))
                 return current;
 
             SaunaStove nearest = null;
@@ -417,7 +421,7 @@ namespace ValheimSauna
             foreach (SaunaStove stove in Stoves)
             {
                 if (!stove || !stove.view || !stove.view.IsValid()) continue;
-                float distance = (stove.Fire.transform.position - seat).sqrMagnitude;
+                float distance = (stove.StoneTop - seat).sqrMagnitude;
                 if (distance > radiusSquared) continue;
                 bool steaming = stove.IsSteaming();
                 if (bestIsSteaming && !steaming) continue;
@@ -436,7 +440,12 @@ namespace ValheimSauna
             from.y = StoneHeight + 0.25f;
             Vector3 to = seat + Vector3.up * 0.5f;
             int solidPieces = LayerMask.GetMask("piece", "Default", "static_solid");
-            return !Physics.Linecast(from, to, solidPieces, QueryTriggerInteraction.Ignore);
+            bool Clear(Vector3 a, Vector3 b) =>
+                !Physics.Linecast(a, b, solidPieces, QueryTriggerInteraction.Ignore);
+            if (Clear(from, to)) return true;
+            // A raised foot deck can interrupt a diagonal even though steam can rise beside it.
+            Vector3 aboveStove = new Vector3(from.x, Mathf.Max(from.y, to.y), from.z);
+            return Clear(from, aboveStove) && Clear(aboveStove, to);
         }
 
         internal bool Throw(Player player)
