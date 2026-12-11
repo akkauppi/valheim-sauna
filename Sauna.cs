@@ -10,7 +10,7 @@ using UnityEngine;
 
 namespace ValheimSauna
 {
-    [BepInPlugin("fi.akkauppi.valheimsauna", "Valheim Sauna", "0.2.0")]
+    [BepInPlugin("fi.akkauppi.valheimsauna", "Valheim Sauna", "0.2.1")]
     [BepInDependency(Jotunn.Main.ModGuid)]
     [NetworkCompatibility(CompatibilityLevel.EveryoneMustHaveMod, VersionStrictness.Minor)]
     public sealed class SaunaPlugin : BaseUnityPlugin
@@ -204,7 +204,10 @@ namespace ValheimSauna
                 return;
             }
 
-            var rested = player.GetSEMan().AddStatusEffect(SEMan.s_statusEffectRested, false);
+            var effects = player.GetSEMan();
+            // The hearth can grant ordinary Rested during the sauna's own countdown.
+            var rested = effects.GetStatusEffect(SEMan.s_statusEffectRested) ??
+                effects.AddStatusEffect(SEMan.s_statusEffectRested, false);
             if (!rested) return;
             float seconds = sessionMinutes * 60f;
             if (rested.GetRemaningTime() < seconds)

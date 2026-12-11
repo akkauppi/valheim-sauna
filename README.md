@@ -2,7 +2,7 @@
 
 An unofficial Valheim mod that makes building and bathing in a Finnish sauna part of getting ready for an expedition. Heat the stones, share a round of steam with friends, and head out with a longer **Rested** effect. A simple sauna works. A compact ceiling and a bench that brings your feet into the warm layer make it better.
 
-**Version 0.2.0 playtest.** Build a rough sweat lodge, a wood sauna, a savusauna or a Mistlands kiuas. Each pour sends steam up from the stones. [Download the test build](https://github.com/akkauppi/valheim-sauna/releases).
+**Version 0.2.1 playtest.** Build a rough sweat lodge, a wood sauna, a savusauna or a Mistlands kiuas. Each pour sends steam up from the stones. [Download the test build](https://github.com/akkauppi/valheim-sauna/releases).
 
 ![Valheim cutaway showing steam rising over a stone kiuas, with a bench on a raised platform and a low ceiling above it.](docs/images/sauna-cutaway.png)
 
@@ -21,7 +21,7 @@ flowchart LR
 
 ## Install the test build
 
-1. Download `ValheimSauna-0.2.0.zip` from [Releases](https://github.com/akkauppi/valheim-sauna/releases).
+1. Download `ValheimSauna-0.2.1.zip` from [Releases](https://github.com/akkauppi/valheim-sauna/releases).
 2. Install [BepInExPack for Valheim 5.4.2333](https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/) and [Jötunn 2.30.3](https://thunderstore.io/c/valheim/p/ValheimModding/Jotunn/) in your test profile.
 3. Extract the ZIP into the Valheim install or profile directory containing `BepInEx`. The plugin belongs at `BepInEx/plugins/ValheimSauna/ValheimSauna.dll`.
 4. For multiplayer, install the same mod version and dependencies on the dedicated server and each client. Start with a new test world and test characters.
