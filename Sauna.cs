@@ -10,7 +10,7 @@ using UnityEngine;
 
 namespace ValheimSauna
 {
-    [BepInPlugin("fi.akkauppi.valheimsauna", "Valheim Sauna", "0.1.0")]
+    [BepInPlugin("fi.akkauppi.valheimsauna", "Valheim Sauna", "0.2.0")]
     [BepInDependency(Jotunn.Main.ModGuid)]
     [NetworkCompatibility(CompatibilityLevel.EveryoneMustHaveMod, VersionStrictness.Minor)]
     public sealed class SaunaPlugin : BaseUnityPlugin
@@ -40,19 +40,24 @@ namespace ValheimSauna
         {
             PrefabManager.OnVanillaPrefabsAvailable -= AddPieces;
             harmony?.UnpatchSelf();
+            LoylyVisual.Release();
         }
 
         private void AddPieces()
         {
             PrefabManager.OnVanillaPrefabsAvailable -= AddPieces;
-            var stove = new CustomPiece("VSauna_Kiuas", "hearth", new PieceConfig
-            {
-                Name = "Kiuas",
-                Description = "A wood-fired sauna stove. Add wood, then use Alternate Use to throw löyly.",
-                PieceTable = "Hammer",
-                Category = "Furniture",
-                Requirements = new[] { new RequirementConfig("Stone", 15, 0, true) }
-            });
+            AddStove("VSauna_Kiuas", "hearth", "Kiuas", SaunaKind.Wood,
+                "Heat the stones with wood before throwing löyly.",
+                new RequirementConfig("Stone", 15, 0, true));
+            AddStove("VSauna_SweatLodge", "fire_pit", "Sweat lodge fire", SaunaKind.Rough,
+                "A quick, rough sauna. Add wood and shelter the bench.",
+                new RequirementConfig("Stone", 5, 0, true), new RequirementConfig("Wood", 2, 0, true));
+            AddStove("VSauna_SmokeKiuas", "hearth", "Savusauna kiuas", SaunaKind.Smoke,
+                "Heat up a full load, let the fire die, then use Alternate Use to start airing the room.",
+                new RequirementConfig("Stone", 30, 0, true), new RequirementConfig("Iron", 4, 0, true));
+            AddStove("VSauna_MistKiuas", "piece_brazierfloor01", "Mistlands kiuas", SaunaKind.Mist,
+                "Feed it refined eitr. Each pour sustains a long shared round of blue mist.",
+                new RequirementConfig("BlackMarble", 12, 0, true), new RequirementConfig("Eitr", 5, 0, true));
 
             var bench = new CustomPiece("VSauna_Bench", "piece_bench01", new PieceConfig
             {
@@ -63,24 +68,71 @@ namespace ValheimSauna
                 Requirements = new[] { new RequirementConfig("Wood", 6, 0, true) }
             });
 
-            var fire = stove.PiecePrefab.GetComponentInChildren<Fireplace>();
             var chairs = bench.PiecePrefab.GetComponentsInChildren<Chair>();
-            if (!fire || chairs.Length == 0)
+            if (chairs.Length == 0)
             {
-                Logger.LogError("Sauna pieces could not be registered. The hearth or bench prefab has changed.");
+                Logger.LogError("The sauna bench could not be registered. The vanilla bench prefab has changed.");
                 return;
             }
 
-            stove.PiecePrefab.AddComponent<SaunaStove>().Fire = fire;
-            fire.m_name = "Kiuas";
             bench.PiecePrefab.AddComponent<SaunaBench>();
             bench.PiecePrefab.GetComponent<Piece>().m_comfort = 0;
             foreach (Chair chair in chairs)
                 chair.m_name = "Sauna bench";
 
-            PieceManager.Instance.AddPiece(stove);
             PieceManager.Instance.AddPiece(bench);
-            Logger.LogInfo("Registered the kiuas and sauna bench.");
+            Logger.LogInfo("Registered the sauna bench.");
+        }
+
+        private void AddStove(string id, string vanillaPrefab, string name, SaunaKind kind,
+            string description, params RequirementConfig[] requirements)
+        {
+            var stove = new CustomPiece(id, vanillaPrefab, new PieceConfig
+            {
+                Name = name,
+                Description = description,
+                PieceTable = "Hammer",
+                Category = "Furniture",
+                Requirements = requirements
+            });
+            var fire = stove.PiecePrefab.GetComponentInChildren<Fireplace>();
+            if (!fire)
+            {
+                Logger.LogError($"Could not find the fireplace for {name}.");
+                return;
+            }
+
+            fire.m_name = name;
+            switch (kind)
+            {
+                case SaunaKind.Smoke:
+                    fire.m_startFuel = 0f;
+                    fire.m_maxFuel = 4f;
+                    fire.m_secPerFuel = 12f;
+                    fire.m_canTurnOff = false;
+                    break;
+                case SaunaKind.Mist:
+                    GameObject eitr = PrefabManager.Instance.GetPrefab("Eitr");
+                    if (!eitr || !eitr.TryGetComponent(out ItemDrop fuel))
+                    {
+                        Logger.LogError("Could not register the Mistlands kiuas because refined eitr is unavailable.");
+                        return;
+                    }
+
+                    fire.m_fuelItem = fuel;
+                    fire.m_canRefill = true;
+                    fire.m_startFuel = 0f;
+                    fire.m_maxFuel = 2f;
+                    fire.m_secPerFuel = 150f;
+                    fire.m_canTurnOff = false;
+                    break;
+            }
+
+            var component = stove.PiecePrefab.AddComponent<SaunaStove>();
+            component.Fire = fire;
+            component.Kind = kind;
+            PieceManager.Instance.AddPiece(stove);
+            Logger.LogInfo($"Registered {name}.");
         }
 
         private void Update()
@@ -136,11 +188,11 @@ namespace ValheimSauna
                 ShowCue(player, !stove ? "Build a kiuas within 4 m with an open path for the löyly." :
                     !sheltered ? "Shelter the bench with a roof and walls." :
                     LayoutCue(toes, stove.StoneHeight, clearance) +
-                    "\nHeat the kiuas and use Alternate Use to throw löyly.");
+                    "\n" + stove.ActionHint());
                 return;
             }
 
-            int minutes = SaunaRules.RestedMinutes(toes - stove.StoneHeight, clearance);
+            int minutes = SaunaRules.RestedMinutes(stove.Kind, toes - stove.StoneHeight, clearance);
             sessionMinutes = Math.Min(sessionMinutes, minutes);
             if (lastValidSample > 0f)
                 steamSeconds += Mathf.Min(sampledAt - lastValidSample, 0.5f);
@@ -242,12 +294,20 @@ namespace ValheimSauna
     public sealed class SaunaStove : MonoBehaviour
     {
         private const string ThrowRpc = "VSauna_ThrowSteam";
+        private static readonly int SteamStarted = "VSauna_SteamStarted".GetStableHashCode();
+        private static readonly int HeatStarted = "VSauna_HeatStarted".GetStableHashCode();
+        private static readonly int HotUntil = "VSauna_HotUntil".GetStableHashCode();
+        private static readonly int AiringUntil = "VSauna_AiringUntil".GetStableHashCode();
         private static readonly int SteamUntil = "VSauna_SteamUntil".GetStableHashCode();
         private static readonly HashSet<SaunaStove> Stoves = new HashSet<SaunaStove>();
 
         // Unity remaps the fireplace reference when a registered prefab is instantiated.
         [SerializeField] internal Fireplace Fire;
+        [SerializeField] internal SaunaKind Kind;
         private ZNetView view;
+        private long lastVisualPulse;
+        private const long Second = TimeSpan.TicksPerSecond;
+        private bool Available => view && view.IsValid() && ZNet.instance && Fire;
 
         private void OnEnable() => Stoves.Add(this);
         private void OnDisable() => Stoves.Remove(this);
@@ -255,16 +315,90 @@ namespace ValheimSauna
         internal void Register(ZNetView fireView)
         {
             view = fireView;
-            if (view && view.IsValid())
-                view.Register<ZDOID>(ThrowRpc, ReceiveThrow);
+            if (!view || !view.IsValid()) return;
+            view.Register<ZDOID>(ThrowRpc, ReceiveThrow);
+            InvokeRepeating(nameof(Tick), 0.25f, 0.25f);
         }
 
-        internal float StoneHeight => Fire.transform.TransformPoint(0f, 0.5f, 0f).y;
+        internal float StoneHeight =>
+            Fire.transform.TransformPoint(0f, Kind == SaunaKind.Rough ? 0.22f : Kind == SaunaKind.Mist ? 0.68f : 0.5f, 0f).y;
+
+        private StovePhase Phase(long now)
+        {
+            var state = view.GetZDO();
+            return SaunaRules.Phase(Kind, Fire.IsBurning(), state.GetFloat(ZDOVars.s_fuel) > 0f,
+                now, state.GetLong(HeatStarted),
+                state.GetLong(HotUntil), state.GetLong(AiringUntil));
+        }
+
+        private void Tick()
+        {
+            if (!Available) return;
+            var state = view.GetZDO();
+            long now = ZNet.instance.GetTime().Ticks;
+
+            if (view.IsOwner())
+            {
+                long started = state.GetLong(HeatStarted);
+                if (Fire.IsBurning())
+                {
+                    if (started == 0)
+                    {
+                        state.Set(HeatStarted, now);
+                        state.Set(HotUntil, 0L);
+                        state.Set(AiringUntil, 0L);
+                        state.Set(SteamUntil, 0L);
+                    }
+                    else if (Kind == SaunaKind.Smoke &&
+                        state.GetLong(HotUntil) < now + (SaunaRules.StoredHeatSeconds - 5) * Second &&
+                        SaunaRules.Heated(Kind, now, started))
+                    {
+                        state.Set(HotUntil, now + SaunaRules.StoredHeatSeconds * Second);
+                    }
+                }
+                else if (started != 0)
+                {
+                    state.Set(HeatStarted, 0L);
+                    state.Set(SteamUntil, 0L);
+                }
+            }
+
+            long pulse = state.GetLong(SteamStarted);
+            if (pulse <= lastVisualPulse) return;
+            lastVisualPulse = pulse;
+            if (now - pulse > 4 * Second || ZNet.instance.IsDedicated()) return;
+            Vector3 position = Fire.transform.position;
+            position.y = StoneHeight;
+            LoylyVisual.Spawn(position, Kind);
+        }
 
         internal bool IsSteaming()
         {
-            return view && view.IsValid() && ZNet.instance && Fire && Fire.IsBurning() &&
-                   view.GetZDO().GetLong(SteamUntil) > ZNet.instance.GetTime().Ticks;
+            if (!Available) return false;
+            long now = ZNet.instance.GetTime().Ticks;
+            return view.GetZDO().GetLong(SteamUntil) > now && Phase(now) == StovePhase.Ready;
+        }
+
+        internal string ActionHint()
+        {
+            if (!Available) return "";
+            long now = ZNet.instance.GetTime().Ticks;
+            switch (Phase(now))
+            {
+                case StovePhase.Cold:
+                    return Kind == SaunaKind.Mist ? "Add refined eitr." :
+                        Kind == SaunaKind.Smoke ? "Add at least three wood to heat the stones." : "Add wood to heat the stones.";
+                case StovePhase.Heating:
+                    if (!Fire.IsBurning()) return "Fuel remains, but the hearth is blocked. Clear the smoke path.";
+                    return Kind == SaunaKind.Smoke && view.GetZDO().GetLong(HotUntil) > now
+                        ? "Stones hot. Let the fire die before airing."
+                        : "Heating stones…";
+                case StovePhase.NeedsAir: return "Fire out. Alternate Use to air the sauna.";
+                case StovePhase.Airing:
+                    return $"Airing… {(view.GetZDO().GetLong(AiringUntil) - now + Second - 1) / Second}s";
+                default: return IsSteaming() ? "Löyly active · Alternate Use for another pour"
+                    : "Stones ready · Alternate Use to throw löyly";
+            }
         }
 
         internal static SaunaStove FindNearby(Vector3 seat, SaunaStove current)
@@ -304,14 +438,15 @@ namespace ValheimSauna
 
         internal bool Throw(Player player)
         {
-            if (!view || !view.IsValid()) return false;
-            if (!Fire.IsBurning())
+            if (!Available) return false;
+            StovePhase phase = Phase(ZNet.instance.GetTime().Ticks);
+            if (phase != StovePhase.Ready && phase != StovePhase.NeedsAir)
             {
-                player.Message(MessageHud.MessageType.Center, "Add wood to heat the kiuas first.");
+                player.Message(MessageHud.MessageType.Center, ActionHint());
                 return false;
             }
 
-            if (!player.InShelter())
+            if (phase == StovePhase.Ready && !player.InShelter())
             {
                 player.Message(MessageHud.MessageType.Center, "Throw löyly from inside the sauna.");
                 return false;
@@ -324,17 +459,25 @@ namespace ValheimSauna
 
         private void ReceiveThrow(long sender, ZDOID playerId)
         {
-            if (!view.IsOwner() || !Fire.IsBurning() || !ZNet.instance) return;
+            if (!Available || !view.IsOwner()) return;
             var player = ZDOMan.instance?.GetZDO(playerId);
             if (player == null || player.GetOwner() != sender ||
                 player.GetPrefab() != "Player".GetStableHashCode() ||
                 (player.GetPosition() - Fire.transform.position).sqrMagnitude > 4f * 4f)
                 return;
 
-            var now = ZNet.instance.GetTime();
-            var zdo = view.GetZDO();
-            if (zdo.GetLong(SteamUntil) - now.Ticks > TimeSpan.FromSeconds(40).Ticks) return;
-            zdo.Set(SteamUntil, now.AddSeconds(45).Ticks);
+            long now = ZNet.instance.GetTime().Ticks;
+            var state = view.GetZDO();
+            StovePhase phase = Phase(now);
+            if (phase == StovePhase.NeedsAir)
+            {
+                state.Set(AiringUntil, now + SaunaRules.AiringSeconds * Second);
+                return;
+            }
+
+            if (phase != StovePhase.Ready || now - state.GetLong(SteamStarted) < 6 * Second) return;
+            state.Set(SteamStarted, now);
+            state.Set(SteamUntil, now + SaunaRules.WindowSeconds(Kind) * Second);
         }
 
         [HarmonyPatch(typeof(Fireplace), "Awake")]
@@ -366,8 +509,8 @@ namespace ValheimSauna
             private static void Postfix(Fireplace __instance, ref string __result)
             {
                 var stove = __instance.GetComponentInParent<SaunaStove>();
-                if (!stove || string.IsNullOrEmpty(__result)) return;
-                __result += "\n" + (stove.IsSteaming() ? "Löyly active" : "Alternate Use to throw löyly");
+                if (!stove || !stove.Available) return;
+                __result += "\n" + stove.ActionHint();
             }
         }
     }

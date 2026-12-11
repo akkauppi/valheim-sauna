@@ -25,7 +25,8 @@ mkdir -p dist
     -reference:"$managed/UnityEngine.CoreModule.dll" \
     -reference:"$managed/UnityEngine.AssetBundleModule.dll" \
     -reference:"$managed/UnityEngine.PhysicsModule.dll" \
+    -reference:"$managed/UnityEngine.ParticleSystemModule.dll" \
     -reference:"$managed/UnityEngine.dll" -reference:"$managed/UnityEngine.AnimationModule.dll" \
     -reference:"$managed/assembly_valheim.dll" -reference:"$managed/assembly_utils.dll" \
     -reference:"$bepinex/BepInEx.dll" -reference:"$bepinex/0Harmony.dll" \
-    -reference:"$jotunn" Sauna.cs SaunaRules.cs
+    -reference:"$jotunn" Sauna.cs SaunaRules.cs LoylyVisual.cs
