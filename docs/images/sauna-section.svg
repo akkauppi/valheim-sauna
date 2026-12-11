@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="450" viewBox="0 0 840 450" role="img" aria-labelledby="title description">
+  <title id="title">Two measurements for better löyly</title>
+  <desc id="description">Section through a sauna with a seated bather. A vertical dimension shows 100–120 centimetres from the seat to the ceiling. Dashed lines compare the bather's toes to the top of the stove stones.</desc>
+  <defs>
+    <pattern id="wood" width="14" height="12" patternUnits="userSpaceOnUse">
+      <path d="M-2 12 12-2 M12 12 16 8" stroke="#674329" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect x="1" y="1" width="838" height="448" rx="18" fill="#201914" stroke="#58402d" stroke-width="2"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="42" y="55" fill="#fff0d9" font-size="29" font-weight="700">Two measurements for better löyly</text>
+
+    <path d="M70 111H489V368H70Z" fill="#221b17"/>
+    <path d="M70 111H489V297H70Z" fill="#35251a"/>
+    <path d="M70 101H489V112H70ZM478 112H489V368H478ZM70 368H489V380H70Z" fill="#ad794d"/>
+    <path d="M70 101H489V112H70ZM478 112H489V368H478ZM70 368H489V380H70Z" fill="url(#wood)"/>
+
+    <path d="M347 240H478V252H347ZM366 252H377V297H366ZM449 252H460V297H449Z
+             M265 296H478V309H265ZM289 309H300V368H289ZM449 309H460V368H449Z"
+          fill="#bd8957"/>
+    <path d="M347 240H478V252H347ZM265 296H478V309H265Z" fill="url(#wood)"/>
+
+    <path d="M114 320H201V368H114Z" fill="#716d66" stroke="#958d81" stroke-width="2"/>
+    <path d="M115 346H200 M144 321V345 M170 346V367" stroke="#45423d" stroke-width="3"/>
+    <path d="M116 321 111 314 119 306 132 308 137 301 152 303 158 308 168 303 182 304 193 301 205 310 201 321Z"
+          fill="#9d9486" stroke="#c1b4a1" stroke-width="2"/>
+    <path d="M139 275Q126 260 139 244 Q151 228 140 217 M166 279Q154 260 169 245Q182 229 173 213"
+          fill="none" stroke="#ce9360" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+
+    <g fill="#e2bf97" stroke="#e2bf97" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="372" cy="158" r="15" stroke="none"/>
+      <path d="M372 184 384 228 332 232 310 288 290 288" fill="none" stroke-width="15"/>
+      <path d="M367 186 347 210 325 222" fill="none" stroke-width="9"/>
+    </g>
+
+    <g stroke="#e7a55c" stroke-width="2" fill="none">
+      <path d="M411 112H456 M411 240H456 M437 113V239"/>
+      <path d="m432 122 5-9 5 9m-10 108 5 9 5-9" stroke-linecap="round"/>
+      <path d="M456 176H506L526 151H550"/>
+    </g>
+    <g stroke="#f3cb97" stroke-width="2" fill="none">
+      <path d="M101 301H212L226 295H319" stroke-dasharray="6 5"/>
+      <path d="M319 295H518L538 274H550"/>
+    </g>
+    <circle cx="290" cy="295" r="4" fill="#fff1d8"/>
+    <circle cx="137" cy="301" r="4" fill="#fff1d8"/>
+
+    <text x="557" y="147" fill="#ffc585" font-size="24" font-weight="700">100–120 cm</text>
+    <text x="557" y="174" fill="#fff0d9" font-size="18">Seat to ceiling</text>
+    <text x="557" y="201" fill="#d7bda0" font-size="18">+3 min Rested</text>
+
+    <text x="557" y="269" fill="#ffd7a3" font-size="24" font-weight="700">Toes at or above</text>
+    <text x="557" y="296" fill="#fff0d9" font-size="19">the top of the stones</text>
+    <text x="557" y="323" fill="#d7bda0" font-size="18">+5 min Rested</text>
+
+    <text x="115" y="404" fill="#e9cfaf" font-size="18">Kiuas</text>
+    <text x="272" y="404" fill="#e9cfaf" font-size="18">Foot platform</text>
+  </g>
+</svg>

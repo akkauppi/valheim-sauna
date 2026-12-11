@@ -8,17 +8,16 @@ An unofficial Valheim mod that makes building and bathing in a Finnish sauna par
 
 *Staged cutaway captured in Valheim. The raised platform brings bathers’ feet up toward the level of the stones, and the low ceiling keeps the bench in the warm upper layer.*
 
-## If you’re new to Valheim
+## From fire to Rested
 
-Valheim is a survival and building game set in a world inspired by Norse mythology. You can play alone or with friends. A typical trip starts at a base you built. You prepare food and equipment, go exploring for resources, then come home to craft, repair and prepare again. [Valheim on Steam](https://store.steampowered.com/app/892970/Valheim/).
+```mermaid
+flowchart LR
+    A["Build and light the kiuas"] --> B["Throw löyly<br/>45 seconds of shared steam"]
+    B --> C["Stay seated for 20 seconds"]
+    C --> D["10–18 minutes Rested"]
+```
 
-The game calls the temporary benefit of resting **Rested**. While it lasts, your character recovers health and stamina faster and earns skill experience faster. In the base game, the comfort of your surroundings determines how long that benefit lasts. This mod keeps the familiar effect and makes sauna design the way to extend it. An ordinary campfire still gives you a short rest when you’re away from the base. [Valheim Wiki, Rested](https://valheim.weirdgloop.org/w/Rested).
-
-## If you’re new to Finnish sauna
-
-A Finnish sauna is a heated room with benches. A **kiuas** is the heater that heats a bed of stones. Bathers sit on the benches and throw water on the hot stones. The burst of steam and the wave of warmth it brings are called **löyly**. You can sit for a while, step out to cool off and come back for another round. In a shared sauna, ask the others before adding more water. [Saunologia, Finnish sauna basics](https://saunologia.fi/in-english/) · [Saunologia, Finnish sauna culture and practices](https://saunologia.fi/in-english/finnish-sauna-essentials-part-1/).
-
-Heat tends to collect high in the room. You can feel warm at head height while your toes stay cold. **Löylyn laki**, the law of löyly, gives builders a way to address that: put the foot bench above the top of the stones. The sitting bench goes higher still. Keeping the ceiling close to the sitting bench puts bathers in the warm upper part of the room. These relationships are what you’ll experiment with in the game. [Saunologia, Law of Löyly](https://saunologia.fi/why-sauna-designers-should-care-about-the-law-of-loyly/) · [Saunologia, sauna bench dimensions](https://saunologia.fi/critical-sauna-bench-dimensions-for-comfort-and-better-loyly/).
+[Install the test build](#install-the-test-build) · [Build your first sauna](#your-first-sauna-in-the-game) · [Read the sauna research](#how-the-mod-translates-sauna-design)
 
 ## Install the test build
 
@@ -38,19 +37,9 @@ The DLL was compiled against the local Steam build **27032906**. The game loaded
 
 ### Reading the two measurements
 
-Imagine a section cut through the room. Read the heights upward from the same floor datum.
+![Sauna section showing a seated bather with toes just above the stones for +5 minutes Rested, and a 100–120 cm seat-to-ceiling dimension for +3 minutes.](docs/images/sauna-section.svg)
 
-```text
-              Example heights in the game
-  2.10 m      Ceiling above this seat
-              ↕ 1.10 m from seat to ceiling
-  1.00 m      Sitting bench
-  0.55 m      Toes in the seated pose
-  0.50 m      Top of the stones
-  0.00 m      Floor datum
-```
-
-These example heights show the relationships the mod checks. You can build a different section and earn the same result. An ordinary bench low to the floor can still earn the basic bonus. Solve either relationship for a longer rest, and solve both for the best result. Neighbouring seats can fare differently under a sloping ceiling.
+Start with a bench and a hot kiuas. Raise the bench and foot platform or lower the kiuas to bring your toes up to the stone line. Bring the ceiling to within 100–120 cm of the sitting surface. Either change earns a longer rest, and the two bonuses add together. Neighbouring seats can fare differently under a sloping ceiling.
 
 | Layout | Rested duration |
 | --- | ---: |
@@ -61,6 +50,18 @@ These example heights show the relationships the mod checks. You can build a dif
 | Both sauna layout checks | 18 min |
 
 The two layout checks must hold throughout the session to earn both bonuses. If you already have more time on your Rested timer, the session preserves it. The durations and ranges are test-build balance choices. Rested still uses the game’s regeneration and skill experience modifiers. Furniture comfort no longer extends its timer in this mod.
+
+## If you’re new to Valheim
+
+Valheim is a survival and building game set in a world inspired by Norse mythology. You can play alone or with friends. A typical trip starts at a base you built. You prepare food and equipment, go exploring for resources, then come home to craft, repair and prepare again. [Valheim on Steam](https://store.steampowered.com/app/892970/Valheim/).
+
+The game calls the temporary benefit of resting **Rested**. While it lasts, your character recovers health and stamina faster and earns skill experience faster. In the base game, the comfort of your surroundings determines how long that benefit lasts. This mod keeps the familiar effect and makes sauna design the way to extend it. An ordinary campfire still gives you a short rest when you’re away from the base. [Valheim Wiki, Rested](https://valheim.weirdgloop.org/w/Rested).
+
+## If you’re new to Finnish sauna
+
+A Finnish sauna is a heated room with benches. A **kiuas** is the heater that heats a bed of stones. Bathers sit on the benches and throw water on the hot stones. The burst of steam and the wave of warmth it brings are called **löyly**. You can sit for a while, step out to cool off and come back for another round. In a shared sauna, ask the others before adding more water. [Saunologia, Finnish sauna basics](https://saunologia.fi/in-english/) · [Saunologia, Finnish sauna culture and practices](https://saunologia.fi/in-english/finnish-sauna-essentials-part-1/).
+
+Heat tends to collect high in the room. You can feel warm at head height while your toes stay cold. **Löylyn laki**, the law of löyly, puts the foot bench above the top of the stones so the bathers’ feet are in the warm layer. The sitting bench goes higher still. Keeping the ceiling close to the sitting bench puts bathers in the warm upper part of the room. These relationships are what you’ll experiment with in the game. [Saunologia, Law of Löyly](https://saunologia.fi/why-sauna-designers-should-care-about-the-law-of-loyly/) · [Saunologia, sauna bench dimensions](https://saunologia.fi/critical-sauna-bench-dimensions-for-comfort-and-better-loyly/).
 
 ## How the mod translates sauna design
 
