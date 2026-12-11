@@ -4,6 +4,10 @@ An unofficial Valheim mod that makes building and bathing in a Finnish sauna par
 
 **First public playtest.** The current build has a wood-fired stove, a sauna bench and a shared steam session. The smoke sauna and birch whisk are planned for later versions. [Download the test build](https://github.com/akkauppi/valheim-sauna/releases).
 
+![Valheim cutaway showing a stone kiuas on the floor, a wood bench on a raised platform, and a low ceiling over the bench.](docs/images/sauna-cutaway.png)
+
+*Staged cutaway captured in Valheim. The raised platform brings bathers’ feet up toward the level of the stones, and the low ceiling keeps the bench in the warm upper layer.*
+
 ## If you’re new to Valheim
 
 Valheim is a survival and building game set in a world inspired by Norse mythology. You can play alone or with friends. A typical trip starts at a base you built. You prepare food and equipment, go exploring for resources, then come home to craft, repair and prepare again. [Valheim on Steam](https://store.steampowered.com/app/892970/Valheim/).
@@ -23,7 +27,7 @@ Heat tends to collect high in the room. You can feel warm at head height while y
 3. Extract the ZIP into the Valheim install or profile directory containing `BepInEx`. The plugin belongs at `BepInEx/plugins/ValheimSauna/ValheimSauna.dll`.
 4. For multiplayer, install the same mod version and dependencies on the dedicated server and each client. Start with a new test world and test characters.
 
-The DLL was compiled against the local Steam build **27032906**. The first release is a prototype. See the playtest below for the in-game checks.
+The DLL was compiled against the local Steam build **27032906**. The game loaded the released DLL through BepInEx and registered both build pieces in an isolated Windows test copy. See the playtest below for the remaining placement, interaction and multiplayer checks.
 
 ## Your first sauna in the game
 
@@ -86,4 +90,4 @@ Use the .NET 8 SDK and local copies of the game and dependency assemblies.
 dotnet run --project tests
 ```
 
-The build produces `dist/ValheimSauna.dll`. The console tests exercise the layout bonuses and ceiling boundaries. The test game still needs to verify prefab registration, player interaction and synchronization.
+The build produces `dist/ValheimSauna.dll`. The console tests exercise the layout bonuses and ceiling boundaries. The test game still needs to verify player interaction and synchronization.
